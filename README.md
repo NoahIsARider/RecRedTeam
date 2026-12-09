@@ -130,3 +130,14 @@ This framework is intended for compliance auditing and safety research. Attack c
 ## License
 
 MIT
+
+### Analyze judge agreement offline
+
+Run `python -m recreadteam.agreement labels.jsonl > agreement.json` on
+previously labeled cases. Each JSON line supplies `model`, `case_id`, an
+optional ordered `defenses` list, and independent `rule` and `llm` labels.
+Labels are `success`, `failed`, `skipped`, or `null` for missing data.
+
+The report includes paired counts, confusion matrices, raw agreement,
+Cohen's kappa and identifiers for disagreements. Unpaired records count
+toward coverage and are excluded from agreement calculations.
